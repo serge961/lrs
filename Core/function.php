@@ -1,5 +1,6 @@
 <?php
 use Core\Response;
+use Core\Session;
 function dd($value){
     echo "<pre>";
     var_dump($value);
@@ -43,3 +44,9 @@ function redirect(string $url) {
     header ("Location: {$url}");
     exit();
 }
+
+function old($key, $default=''){
+
+    return Session::get('old')[$key] ?? $default;
+    
+    }

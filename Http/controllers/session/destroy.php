@@ -1,9 +1,7 @@
 <?php
  
-    $_SESSION = [];
-    session_destroy();
+use Core\Authenticator;
 
-    session_get_cookie_params();
-    setcookie(session_name(), '', time() - 360, $_SESSION['COOKIE_PATH'], null);
+Authenticator::logout();
     
-    header('Location: /');
+header('Location: /');

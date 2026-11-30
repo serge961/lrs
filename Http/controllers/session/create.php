@@ -1,6 +1,8 @@
 <?php
 
+use Core\Session;
+
 view("/session/create.view.php",[
        'heading'=>'Create Note!',
-       'errors'=>[]
+       'errors'=>Session::get('errors')
 ]);
